@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - uploads:/app/uploads
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./sql_app.db
+    restart: always
+
+volumes:
+  uploads:
